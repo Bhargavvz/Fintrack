@@ -1,0 +1,22 @@
+# Root .gitignore for Fintrack monorepo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node modules (in case of root-level)
+node_modules/
