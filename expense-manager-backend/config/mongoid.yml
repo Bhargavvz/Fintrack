@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+# MongoDB Atlas Configuration
+# Set MONGODB_URI environment variable with your Atlas connection string
+# Example: mongodb+srv://username:password@cluster.xxxxx.mongodb.net/expense_manager?retryWrites=true&w=majority
+
+development:
+  clients:
+    default:
+      uri: <%= ENV['MONGODB_URI'] || 'mongodb://localhost:27017/expense_manager_development' %>
+      options:
+        server_selection_timeout: 10
+        max_pool_size: 10
+        min_pool_size: 1
+        wait_queue_timeout: 5
+        connect_timeout: 10
+        socket_timeout: 10
+        retry_writes: true
+        retry_reads: true
+
+test:
+  clients:
+    default:
+      uri: <%= ENV['MONGODB_URI_TEST'] || ENV['MONGODB_URI'] || 'mongodb://localhost:27017/expense_manager_test' %>
+      options:
+        server_selection_timeout: 10
+        max_pool_size: 5
+
+production:
+  clients:
+    default:
+      uri: <%= ENV['MONGODB_URI'] %>
+      options:
+        server_selection_timeout: 10
+        max_pool_size: 50
+        min_pool_size: 5
+        wait_queue_timeout: 5
+        connect_timeout: 10
+        socket_timeout: 10
+        retry_writes: true
+        retry_reads: true
